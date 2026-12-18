@@ -58,8 +58,8 @@ local function Initialize()
     SV = ZO_SavedVars:NewAccountWide("ExoYsCombatLoggerSavedVariable", 0, nil, {combatLog = {}, effectLog={}})
     EM:RegisterForEvent( ECL.name.."CombatEvent", EVENT_COMBAT_EVENT, OnCombatEvent )
     EM:RegisterForEvent( ECL.name.."EffectChanged", EVENT_EFFECT_CHANGED, OnEffectChanged ) 
-    LibExoY.RegisterCombatStart( OnCombatStart )
-    LibExoY.RegisterCombatEnd( OnCombatEnd )
+    LibExoY.RegisterForEvent("CombatStart", "ExoYsCombatLogger", OnCombatStart )
+    LibExoY.RegisterForEvent("CombatEnd", "ExoYsCombatLogger", OnCombatEnd )
 end
 
 local function OnAddonLoaded(_, addonName) 
